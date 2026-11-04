@@ -13,7 +13,7 @@ function SignupForm({ compact = false }: { compact?: boolean }) {
   const [success, setSuccess] = useState(false);
   const [error, setError] = useState("");
 
-  function submit(event: FormEvent<HTMLFormElement>) {
+  async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const normalized = email.trim().toLowerCase();
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(normalized)) {
@@ -21,11 +21,21 @@ function SignupForm({ compact = false }: { compact?: boolean }) {
       setSuccess(false);
       return;
     }
-    const signups = JSON.parse(localStorage.getItem("mytime-waitlist") || "[]") as string[];
-    if (!signups.includes(normalized)) localStorage.setItem("mytime-waitlist", JSON.stringify([...signups, normalized]));
-    setEmail(normalized);
     setError("");
-    setSuccess(true);
+    try {
+      const response = await fetch("/api/waitlist", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email: normalized }),
+      });
+      const result = await response.json();
+      if (!response.ok) throw new Error(result.statusMessage || "Não foi possível concluir o cadastro.");
+      setEmail(normalized);
+      setSuccess(true);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Não foi possível concluir o cadastro. Tente novamente.");
+      setSuccess(false);
+    }
   }
 
   return (
