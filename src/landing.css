@@ -1,0 +1,15 @@
+/* Landing page section rhythm: alternate airy white and soft tinted surfaces. */
+.hero {
+  background: radial-gradient(ellipse at 78% 12%, rgba(211, 241, 228, .85), transparent 31%), radial-gradient(ellipse at 17% 30%, rgba(208, 229, 250, .8), transparent 38%), #f7fafb;
+}
+.benefits { background: #fff; }
+.contrast { background: #edf5f7; }
+.showcase { background: #fff; }
+.final-cta { background: #e7f2eb; }
+.benefit-grid .perk-card { background: #fbfdfc; }
+.platform-note { margin: 14px 5px 0; color: #637889; font-size: 12px; line-height: 1.6; }
+
+@media (max-width: 640px) {
+  .platform-note { font-size: 11px; }
+  .contrast-intro h2 { font-size: 34px; }
+}
