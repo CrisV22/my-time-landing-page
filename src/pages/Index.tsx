@@ -76,18 +76,14 @@ const Index = () => (
     <section className="hero" id="inicio">
       <nav className="nav container" aria-label="Navegação principal">
         <a className="brand" href="#inicio"><span className="brand-mark"><Clock3 size={21} /></span>MyTime</a>
-        <a className="nav-link" href="#como-ajuda">Como o MyTime ajuda</a>
-        <a className="nav-cta" href="#novidades">Conheça o MyTime <ArrowRight size={15} /></a>
       </nav>
       <div className="hero-grid container">
         <div className="hero-copy">
-          <div className="eyebrow"><Sparkles size={14} /> Mais clareza. Mais leveza. Mais tempo.</div>
           <h1>Faça seu dia render mais, sem viver <em>correndo.</em></h1>
           <p className="hero-sub">
             MyTime ajuda você a enxergar para onde seu tempo vai, planejar uma rotina possível e perceber gargalos antes que eles virem atraso.
           </p>
           <div id="novidades"><SignupForm /></div>
-          <p className="platform-note">Uma rotina mais leve começa com uma visão mais clara do seu tempo.</p>
         </div>
         <div className="hero-visual" aria-label="Prévia do MyTime no navegador">
           <div className="visual-orbit orbit-one" />
@@ -98,7 +94,6 @@ const Index = () => (
           <div className="float-label label-bottom"><Clock3 size={17} /> No navegador, onde estiver</div>
         </div>
       </div>
-      <div className="hero-bottom container"><span>MAIS CLAREZA</span><div /><span>MENOS SOBRECARGA</span></div>
     </section>
 
     <section className="benefits section" id="como-ajuda">
