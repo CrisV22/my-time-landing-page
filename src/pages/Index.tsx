@@ -1,73 +1,25 @@
-import { useState, type FormEvent } from "react";
 import {
   ArrowRight,
   Check,
   Clock3,
-  Mail,
+  MessageCircle,
   Sparkles,
   X,
 } from "lucide-react";
 import "../landing.css";
 
-function SignupForm({ compact = false }: { compact?: boolean }) {
-  const [email, setEmail] = useState("");
-  const [success, setSuccess] = useState(false);
-  const [error, setError] = useState("");
-
-  async function submit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    const normalized = email.trim().toLowerCase();
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(normalized)) {
-      setError("Digite um e-mail válido para continuar.");
-      setSuccess(false);
-      return;
-    }
-    setError("");
-    try {
-      const response = await fetch("/api/waitlist", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email: normalized }),
-      });
-      const result = await response.json();
-      if (!response.ok) throw new Error(result.statusMessage || "Não foi possível concluir o cadastro.");
-      setEmail(normalized);
-      setSuccess(true);
-    } catch (err) {
-      setError(err instanceof Error ? err.message : "Não foi possível concluir o cadastro. Tente novamente.");
-      setSuccess(false);
-    }
-  }
-
+function WhatsAppJoin({ compact = false }: { compact?: boolean }) {
   return (
-    <div className={compact ? "signup-wrap signup-wrap-compact" : "signup-wrap"}>
-      {success ? (
-        <div className="success-note" role="status">
-          <span className="success-icon"><Check size={18} /></span>
-          <div>
-            <strong>Obrigado pelo interesse!</strong>
-            <p>Enviaremos novidades do MyTime para {email}.</p>
-          </div>
-        </div>
-      ) : (
-        <form className="signup-form" onSubmit={submit} noValidate>
-          <div className="email-field">
-            <Mail size={19} />
-            <input
-              type="email"
-              value={email}
-              onChange={(event) => { setEmail(event.target.value); setError(""); }}
-              placeholder="Seu melhor e-mail"
-              aria-label="Seu e-mail"
-            />
-          </div>
-          <button type="submit">
-            Receber novidades <ArrowRight size={17} />
-          </button>
-        </form>
-      )}
-      {error && <p className="form-error" role="alert">{error}</p>}
-    </div>
+    <a
+      className={`whatsapp-join${compact ? " whatsapp-join-compact" : ""}`}
+      href="/api/whatsapp-group"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      <MessageCircle size={19} aria-hidden="true" />
+      Quero uma rotina mais leve
+      <ArrowRight size={17} aria-hidden="true" />
+    </a>
   );
 }
 
@@ -83,7 +35,7 @@ const Index = () => (
           <p className="hero-sub">
             MyTime ajuda você a enxergar para onde seu tempo vai, planejar uma rotina possível e perceber gargalos antes que eles virem atraso.
           </p>
-          <div id="novidades"><SignupForm /></div>
+          <div id="novidades"><WhatsAppJoin /></div>
         </div>
         <div className="hero-visual" aria-label="Prévia do MyTime no navegador">
           <div className="visual-orbit orbit-one" />
@@ -148,7 +100,7 @@ const Index = () => (
           <div className="showcase-feature"><span>1</span><div><strong>Entenda seu presente</strong><p>Veja atividades, prioridades e compromissos reunidos.</p></div></div>
           <div className="showcase-feature"><span>2</span><div><strong>Prepare o futuro</strong><p>Perceba conflitos e ajuste os planos antes da correria.</p></div></div>
           <div className="showcase-feature"><span>3</span><div><strong>Acesse pela web</strong><p>Use o MyTime no navegador do computador ou do celular.</p></div></div>
-          <a className="text-link" href="#novidades">Quero acompanhar o MyTime <ArrowRight size={16} /></a>
+          <a className="text-link" href="/api/whatsapp-group" target="_blank" rel="noopener noreferrer">Quero uma rotina mais leve <ArrowRight size={16} /></a>
         </div>
         <div className="showcase-phones">
           <figure className="showcase-phone home-shot"><img src="/mytime-home.jpeg" alt="Calendário e planejamento do MyTime" /><figcaption><span>01</span> Visão do seu dia</figcaption></figure>
@@ -163,8 +115,8 @@ const Index = () => (
       <div className="container cta-content">
         <span className="section-kicker">RECUPERE A SENSAÇÃO DE TER TEMPO</span>
         <h2>Mais clareza para hoje.<br />Mais leveza para o que vem.</h2>
-        <p>Deixe seu e-mail para receber novidades sobre o MyTime e descubra um jeito mais consciente de organizar a rotina.</p>
-        <SignupForm compact />
+        <p>Entre no grupo do MyTime no WhatsApp e acompanhe novidades para organizar sua rotina com mais leveza.</p>
+        <WhatsAppJoin compact />
       </div>
     </section>
     <footer className="footer container">

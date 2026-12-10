@@ -7,9 +7,29 @@
 .showcase { background: linear-gradient(180deg, #f8faf9 0%, #fff 22%, #fff 78%, #f4f8f6 100%); }
 .final-cta { background: linear-gradient(180deg, #f4f8f6 0%, #eaf3ed 28%, #e7f2eb 100%); }
 .benefit-grid .perk-card { background: #fbfdfc; }
+.whatsapp-join {
+  width: fit-content;
+  min-height: 54px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 11px;
+  padding: 0 23px;
+  border-radius: 999px;
+  background: #218c61;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+  box-shadow: 0 12px 27px rgba(33, 140, 97, .2);
+  transition: background .2s, transform .2s, box-shadow .2s;
+}
+.whatsapp-join:hover { background: #19754f; transform: translateY(-2px); box-shadow: 0 15px 30px rgba(33, 140, 97, .26); }
+.whatsapp-join:focus-visible { outline: 3px solid #173d30; outline-offset: 4px; }
+.whatsapp-join-compact { margin: 0 auto; }
 .platform-note { margin: 14px 5px 0; color: #637889; font-size: 12px; line-height: 1.6; }
 
 @media (max-width: 640px) {
   .platform-note { font-size: 11px; }
   .contrast-intro h2 { font-size: 34px; }
+  .whatsapp-join { width: 100%; padding-inline: 16px; font-size: 13px; }
 }
