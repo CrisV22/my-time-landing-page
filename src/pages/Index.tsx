@@ -36,13 +36,13 @@ const Index = () => (
           </p>
           <div id="novidades"><WhatsAppJoin /></div>
         </div>
-        <div className="hero-visual" aria-label="Prévia do MyTime no navegador">
+        <div className="hero-visual" aria-label="Prévia do MyTime no celular">
           <div className="visual-orbit orbit-one" />
           <div className="visual-orbit orbit-two" />
           <div className="float-label label-top"><span className="live-dot" /> Seu tempo em perspectiva</div>
           <div className="phone phone-back"><img src="/mytime-tarefas.jpeg" alt="Visão de tarefas e linha do tempo no MyTime" /></div>
           <div className="phone phone-front"><img src="/mytime-home.jpeg" alt="Visão de calendário e planejamento no MyTime" /></div>
-          <div className="float-label label-bottom"><Clock3 size={17} /> No navegador, onde estiver</div>
+          <div className="float-label label-bottom"><Clock3 size={17} /> Sua rotina na palma da mão</div>
         </div>
       </div>
     </section>
@@ -98,7 +98,7 @@ const Index = () => (
           <p>MyTime transforma tarefas e compromissos em uma visão clara da sua rotina. Assim, fica mais fácil decidir, adaptar e abrir espaço para o que importa.</p>
           <div className="showcase-feature"><span>1</span><div><strong>Entenda seu presente</strong><p>Veja atividades, prioridades e compromissos reunidos.</p></div></div>
           <div className="showcase-feature"><span>2</span><div><strong>Prepare o futuro</strong><p>Perceba conflitos e ajuste os planos antes da correria.</p></div></div>
-          <div className="showcase-feature"><span>3</span><div><strong>Acesse pela web</strong><p>Use o MyTime no navegador do computador ou do celular.</p></div></div>
+          <div className="showcase-feature"><span>3</span><div><strong>Leve no celular</strong><p>Acesse o MyTime pelo navegador do celular, onde estiver.</p></div></div>
           <a className="text-link" href="/api/whatsapp-group" target="_top">Quero uma rotina mais leve <ArrowRight size={16} /></a>
         </div>
         <div className="showcase-phones">
