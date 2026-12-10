@@ -13,8 +13,7 @@ function WhatsAppJoin({ compact = false }: { compact?: boolean }) {
     <a
       className={`whatsapp-join${compact ? " whatsapp-join-compact" : ""}`}
       href="/api/whatsapp-group"
-      target="_blank"
-      rel="noopener noreferrer"
+      target="_top"
     >
       <MessageCircle size={19} aria-hidden="true" />
       Quero uma rotina mais leve
@@ -100,7 +99,7 @@ const Index = () => (
           <div className="showcase-feature"><span>1</span><div><strong>Entenda seu presente</strong><p>Veja atividades, prioridades e compromissos reunidos.</p></div></div>
           <div className="showcase-feature"><span>2</span><div><strong>Prepare o futuro</strong><p>Perceba conflitos e ajuste os planos antes da correria.</p></div></div>
           <div className="showcase-feature"><span>3</span><div><strong>Acesse pela web</strong><p>Use o MyTime no navegador do computador ou do celular.</p></div></div>
-          <a className="text-link" href="/api/whatsapp-group" target="_blank" rel="noopener noreferrer">Quero uma rotina mais leve <ArrowRight size={16} /></a>
+          <a className="text-link" href="/api/whatsapp-group" target="_top">Quero uma rotina mais leve <ArrowRight size={16} /></a>
         </div>
         <div className="showcase-phones">
           <figure className="showcase-phone home-shot"><img src="/mytime-home.jpeg" alt="Calendário e planejamento do MyTime" /><figcaption><span>01</span> Visão do seu dia</figcaption></figure>
