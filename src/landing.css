@@ -7,25 +7,25 @@
 .showcase { background: linear-gradient(180deg, #f8faf9 0%, #fff 22%, #fff 78%, #f4f8f6 100%); }
 .final-cta { background: linear-gradient(180deg, #f4f8f6 0%, #eaf3ed 28%, #e7f2eb 100%); }
 .benefit-grid .perk-card { background: #fbfdfc; }
-.phone-back { animation: float-phone-back 5s ease-in-out infinite; }
-.phone-front { animation: float-phone-front 5.6s ease-in-out infinite; }
+.phone-back { animation: float-phone-back 5.4s ease-in-out infinite; }
+.phone-front { animation: float-phone-front 5s ease-in-out infinite; }
 .home-shot { animation: float-home-shot 5.4s ease-in-out infinite; }
 .task-shot { animation: float-task-shot 5s ease-in-out infinite; }
 @keyframes float-phone-back {
   0%, 100% { transform: rotate(5deg) translateY(0); }
-  50% { transform: rotate(5deg) translateY(-10px); }
+  50% { transform: rotate(5deg) translateY(-6px); }
 }
 @keyframes float-phone-front {
   0%, 100% { transform: rotate(-7deg) translateY(0); }
-  50% { transform: rotate(-7deg) translateY(9px); }
+  50% { transform: rotate(-7deg) translateY(6px); }
 }
 @keyframes float-home-shot {
   0%, 100% { transform: rotate(-6deg) translateY(0); }
-  50% { transform: rotate(-6deg) translateY(-9px); }
+  50% { transform: rotate(-6deg) translateY(-6px); }
 }
 @keyframes float-task-shot {
   0%, 100% { transform: rotate(6deg) translateY(0); }
-  50% { transform: rotate(6deg) translateY(10px); }
+  50% { transform: rotate(6deg) translateY(6px); }
 }
 .whatsapp-join {
   width: fit-content;
